@@ -16,10 +16,14 @@
 		</div>
 		<!-- /Search -->
 
-		@if(Auth::check() && Auth::id() == 5)
+		@if(\App\Helpers\Helper::isSuperAdmin())
 		@php
 			$headerSessionCId = session('filter_company_id');
-			$headerCompanies = \App\Models\User::where('role','admin')->where('id','!=',5)->orderBy('full_name')->get(['id','full_name','email']);
+			$headerCompanies = \App\Models\User::where('role','admin')
+				->where('id','!=',\App\Helpers\Helper::SUPER_ADMIN_ID)
+				->where('status','active')
+				->orderBy('full_name')
+				->get(['id','full_name','email']);
 		@endphp
 		<div class="navbar-nav align-items-center mx-3">
 			<div class="nav-item d-flex align-items-center" style="gap:6px;">

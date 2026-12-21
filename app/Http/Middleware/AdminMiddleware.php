@@ -19,6 +19,10 @@ class AdminMiddleware
         if(Auth::user()) {
             $user = Auth::user();
             if($user->role == "admin") {
+                if($user->status !== 'active') {
+                    Auth::logout();
+                    return redirect()->route('admin.login')->with('error', 'Your account is inactive.');
+                }
                 return $next($request);
             }else{
                 return redirect()->back();

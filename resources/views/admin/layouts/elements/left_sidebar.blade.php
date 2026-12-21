@@ -20,6 +20,15 @@
 			</a>
 		</li>
 
+		@if(\App\Helpers\Helper::isSuperAdmin())
+		<li class="menu-item {{ request()->is('admin/company*') ? 'active' : ''}}">
+			<a href="{{route('admin.company.index')}}" class="menu-link">
+				<i class="menu-icon tf-icons bx bx-buildings"></i>
+				<div data-i18n="Companies">Companies</div>
+			</a>
+		</li>
+		@endif
+
 		<li class="menu-item {{ request()->is('admin/salesperson') ? 'active' : ''}}">
 			<a href="{{route('admin.salesperson.index')}}" class="menu-link">
 				<i class="menu-icon tf-icons bx bx-home-circle"></i>

@@ -60,6 +60,9 @@ class AdminAuthController extends Controller
             ]);
             $user = User::where('role','admin')->where('email',$request->email)->first();
             if($user){
+                if($user->status !== 'active'){
+                    return back()->with("error","Your account is inactive. Please contact Super Admin.");
+                }
                 $credentials = $request->only("email", "password");
                 if(Auth::attempt([
                         'email' => $request->email,

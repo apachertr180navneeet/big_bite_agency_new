@@ -7,6 +7,7 @@ use App\Http\Controllers\Web\HomeController;
 
 use App\Http\Controllers\Admin\{
     AdminAuthController,
+    CompanyController,
     ReceiptController,
     ReportController
 };
@@ -59,7 +60,7 @@ Route::name('admin.')->prefix('admin')->group(function () {
 
         Route::post('profile', [AdminAuthController::class, 'updateAdminProfile'])->name('update.profile');
 
-        foreach ([ 'salesperson','customer' ,'invoice', 'receipt' ] as $resource) {
+        foreach ([ 'company', 'salesperson','customer' ,'invoice', 'receipt' ] as $resource) {
             Route::prefix($resource)->name("$resource.")->group(function () use ($resource) {
                 $controller = "App\Http\Controllers\Admin\\" . ucfirst($resource) . "Controller";
                 Route::get('/', [$controller, 'index'])->name('index');
@@ -72,6 +73,8 @@ Route::name('admin.')->prefix('admin')->group(function () {
                 Route::post('/update/{id}', [$controller, 'update'])->name('update');
             });
         }
+
+        Route::get('company/switch/{id}', [CompanyController::class, 'switchCompany'])->name('company.switch');
 
         Route::get('receipt/excel', [ReceiptController::class, 'exportExcel'])->name('receipt.excel');
 
